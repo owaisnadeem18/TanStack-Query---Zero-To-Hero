@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { fetchRQPosts } from "../../API/api";
 
 const FetchRQ = () => {
-  const { data } = useQuery({
+  const { data , isPending , isError , error , refetch } = useQuery({
     queryKey: ["posts"],
     queryFn: fetchRQPosts,
   });
@@ -16,9 +16,9 @@ const FetchRQ = () => {
 
   // most important logic for pagination:
 
-  let indexOfLastPost = currentPage * postsPerPage;
-  let indexOfFirstPost = indexOfLastPost - postsPerPage;
-  let currentPosts = posts.slice(indexOfFirstPost, indexOfLastPost);
+  const indexOfLastPost = currentPage * postsPerPage;
+  const indexOfFirstPost = indexOfLastPost - postsPerPage;
+  const currentPosts = posts.slice(indexOfFirstPost, indexOfLastPost);
 
   // logic for the pagination buttons functionality:
 
@@ -30,6 +30,39 @@ const FetchRQ = () => {
     },
     (element, index) => index + 1,
   );
+
+  
+    if (isPending) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-slate-950">
+                <div className="text-center">
+                    <div className="w-12 h-12 border-4 border-slate-700 border-t-cyan-400 rounded-full animate-spin mx-auto"></div>
+                    <p className="text-slate-400 mt-4 font-medium">
+                        Loading posts...
+                    </p>
+                </div>
+            </div>
+        )
+    }
+
+    if (isError) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4">
+                <div className="text-center bg-slate-900 border border-red-500/20 rounded-2xl p-8">
+                    <h2 className="text-xl font-bold text-red-400">
+                        Error : {error.message  || "Something went wrong!" }
+                    </h2>
+                    
+                    <button
+                        onClick={()  => refetch()}
+                        className="mt-5 px-6 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold rounded-lg transition"
+                    >
+                        Try Again
+                    </button>
+                </div>
+            </div>
+        )
+    }
 
   return (
     <div className="min-h-screen bg-slate-950 px-5 py-12">
