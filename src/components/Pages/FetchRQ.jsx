@@ -6,6 +6,9 @@ const FetchRQ = () => {
   const { data , isPending , isError , error , refetch } = useQuery({
     queryKey: ["posts"],
     queryFn: fetchRQPosts,
+    staleTime: 1000 * 60 * 5, // 5 minutes
+    gcTime: 1000 * 60 * 10, // 10 minutes
+    refetchInterval: 1000 * 5, // 5 seconds
   });
 
   const posts = data ?? []
