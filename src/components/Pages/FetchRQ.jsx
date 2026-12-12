@@ -1,8 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { fetchRQPosts } from "../../API/api";
+import { NavLink } from "react-router-dom";
 
 const FetchRQ = () => {
+
+
   const { data , isPending , isError , error , refetch } = useQuery({
     queryKey: ["posts"],
     queryFn: fetchRQPosts,
@@ -94,6 +97,8 @@ const FetchRQ = () => {
             const { id, title, body } = currElem;
 
             return (
+              <NavLink to={`${id}`} >
+              
               <div
                 key={id}
                 className="group bg-slate-900 border border-slate-800 hover:border-cyan-400/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-cyan-500/5"
@@ -127,6 +132,8 @@ const FetchRQ = () => {
                   </span>
                 </div>
               </div>
+
+              </NavLink>
             );
           })}
         </div>

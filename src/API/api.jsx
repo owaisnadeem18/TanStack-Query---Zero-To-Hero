@@ -17,3 +17,12 @@ export const fetchRQPosts = async () => {
     const res = await api.get("/posts")
     return res.status == 200 ? res.data : []
 }
+
+// fetch data using the queryKeys in ReactQuery (TanStack Query):
+
+export const fetchSinglePost = async (id) => {
+
+    const res = await api.get(`/posts/${id}`)
+    return res.status == 200 ? res.data : []
+
+}

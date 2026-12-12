@@ -3,6 +3,7 @@ import MainLayout from "../components/Layout/MainLayout";
 import Home from "../components/Pages/Home";
 import FetchOld from "../components/Pages/FetchOld";
 import FetchRQ from "../components/Pages/FetchRQ";
+import { FetchIndvPost } from "../components/Pages/FetchIndvPost";
 
 export const router = createBrowserRouter([
     {
@@ -20,6 +21,10 @@ export const router = createBrowserRouter([
             {
                 path: "/rq",
                 element: <FetchRQ />
+            },
+            {
+                path: "/rq/:id",
+                element: <FetchIndvPost />
             },
         ]
     }
